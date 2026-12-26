@@ -1,0 +1,19 @@
+# Simulation build artifacts
+*.vvp
+*.vcd
+*_vvp
+
+# Large intermediate OpenROAD database / parasitic dumps
+*.db
+*.odb
+*.mod
+*.route_guide
+*.spef
+*.def
+*.log
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*~
