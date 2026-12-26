@@ -1,6 +1,7 @@
 # 32-bit Vedic Multiplier — RTL-to-GDSII (Nangate45)
 
 A **32-bit Vedic Multiplier** (Urdhva Tiryagbhyam Sutra) implemented through an open-source **RTL-to-GDSII** flow using **Icarus Verilog**, **Yosys**, **OpenSTA**, and **OpenROAD** on the **Nangate45** (45 nm) standard cell library.
+
 ---
 
 ## Architecture
@@ -25,15 +26,13 @@ Each `vedicNxN` combines four `vedic(N/2)x(N/2)` multipliers (`V1`–`V4`) with 
 | **3. Static Timing & Power (Pre-Route)** | OpenSTA | Timing & power reports (`results/sta/`) |
 | **4. Physical Design** | OpenROAD `v2.0-19290` | Final report, DRC & layout images (`results/physical_design/`) |
 
-**Physical Design Steps:** 
-Floorplanning — die_area: 360 × 380 µm, core_area: {15 20 330 340} µm, IO pin placement
-Physical Cells — 454 endcaps and 229 tapcells inserted
-Power Distribution Network (PDN) — metal1 followpins, metal4, and metal7 stripes
-Placement & Optimization — global placement, repair_design (slew/cap/fanout/tie cells), detailed placement
-CTS — invoked with a virtual clock (no sequential clock sinks present)
-Routing & Finishing — global route, antenna check, detailed route, and filler insertion
-Parasitic Extraction & Signoff Reporting — RC extraction (SPEF) followed by post-route timing, power, and area reports
-.
+**Physical Design Steps (`scripts/flow.tcl`):**
+- **Floorplanning** — defined die area (`360 × 380 µm`), core area, and IO pin placement.
+- **Physical Cells** — inserted tapcells and endcaps.
+- **PDN** — built power grid using `metal1`, `metal4`, and `metal7` stripes.
+- **Placement & Optimization** — global placement, slew/cap/fanout repair, and detailed placement.
+- **Routing & Finishing** — global routing, antenna check, detailed routing, and filler insertion.
+- **RC Extraction & Reporting** — extracted SPEF parasitics and generated post-route timing, power, and area reports.
 
 ---
 
@@ -86,3 +85,7 @@ Parasitic Extraction & Signoff Reporting — RC extraction (SPEF) followed by po
 **Improvements:**
 1. **Faster adder or pipelining:** Replace `RCA32` with a Carry Look-Ahead (CLA) / Kogge-Stone adder, or add pipeline registers to close setup timing and enable real CTS.
 2. **Tighter floorplan & `RCA32` verification:** Shrink the die area from `14%` utilization to cut wirelength/area, and fix the `RCA32.v` inter-half carry connection (`.cin(c1)`) with corner-case tests.
+
+---
+
+*Reference: adapted from [`b-shivraj/32Bit-Vedic-Multiplier`](https://github.com/b-shivraj/32Bit-Vedic-Multiplier).*
