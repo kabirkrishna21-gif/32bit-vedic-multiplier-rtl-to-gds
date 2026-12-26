@@ -3,14 +3,18 @@
 *.vcd
 *_vvp
 
-# Large intermediate OpenROAD database / parasitic dumps
+# Large intermediate OpenROAD database / parasitic / layout dumps
 *.db
 *.odb
 *.mod
 *.route_guide
 *.spef
 *.def
+*.gds
 *.log
+
+# External PDK files (download separately from OpenROAD-flow-scripts)
+pdk/
 
 # OS / editor clutter
 .DS_Store
