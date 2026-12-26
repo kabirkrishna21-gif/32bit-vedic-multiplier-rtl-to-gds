@@ -87,5 +87,3 @@ Each `vedicNxN` combines four `vedic(N/2)x(N/2)` multipliers (`V1`–`V4`) with 
 2. **Tighter floorplan & `RCA32` verification:** Shrink the die area from `14%` utilization to cut wirelength/area, and fix the `RCA32.v` inter-half carry connection (`.cin(c1)`) with corner-case tests.
 
 ---
-
-*Reference: adapted from [`b-shivraj/32Bit-Vedic-Multiplier`](https://github.com/b-shivraj/32Bit-Vedic-Multiplier).*
