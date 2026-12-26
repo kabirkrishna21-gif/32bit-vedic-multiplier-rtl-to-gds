@@ -1,9 +1,6 @@
 # 32-bit Vedic Multiplier — RTL-to-GDSII (Nangate45)
 
 A **32-bit Vedic Multiplier** (Urdhva Tiryagbhyam Sutra) implemented through an open-source **RTL-to-GDSII** flow using **Icarus Verilog**, **Yosys**, **OpenSTA**, and **OpenROAD** on the **Nangate45** (45 nm) standard cell library.
-
-> **Reference Credit:** Adapted and streamlined from [`b-shivraj/32Bit-Vedic-Multiplier`](https://github.com/b-shivraj/32Bit-Vedic-Multiplier). Heavy binaries, third-party PDK files, abandoned runs, and duplicate files were removed to keep the repository clean and focused.
-
 ---
 
 ## Architecture
@@ -28,7 +25,15 @@ Each `vedicNxN` combines four `vedic(N/2)x(N/2)` multipliers (`V1`–`V4`) with 
 | **3. Static Timing & Power (Pre-Route)** | OpenSTA | Timing & power reports (`results/sta/`) |
 | **4. Physical Design** | OpenROAD `v2.0-19290` | Final report, DRC & layout images (`results/physical_design/`) |
 
-**Physical Design Steps:** Floorplan (`360 × 380 µm`) & IO Pins → Tapcells/Endcaps → PDN → Placement & Slew/Cap Repair → Global & Detailed Routing → RC Extraction (SPEF) & Post-Route Reporting.
+**Physical Design Steps:** 
+Floorplanning — die_area: 360 × 380 µm, core_area: {15 20 330 340} µm, IO pin placement
+Physical Cells — 454 endcaps and 229 tapcells inserted
+Power Distribution Network (PDN) — metal1 followpins, metal4, and metal7 stripes
+Placement & Optimization — global placement, repair_design (slew/cap/fanout/tie cells), detailed placement
+CTS — invoked with a virtual clock (no sequential clock sinks present)
+Routing & Finishing — global route, antenna check, detailed route, and filler insertion
+Parasitic Extraction & Signoff Reporting — RC extraction (SPEF) followed by post-route timing, power, and area reports
+.
 
 ---
 
