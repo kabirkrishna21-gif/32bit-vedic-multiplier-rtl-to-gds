@@ -16,7 +16,7 @@ vedic2x2 → vedic4x4 → vedic8x8 → vedic16x16 → vedic32x32
 ```
 
 - Each `vedicNxN` instantiates four `vedic(N/2)x(N/2)` partial-product multipliers (`V1`–`V4`) and three Ripple Carry Adders (`A1`–`A3`) to combine partial products into a `2N`-bit output.
-- *(Note: The adders implemented in the RTL are hierarchical **Ripple Carry Adders (`RCA`)**, not Carry Look-Ahead Adders. This directly drives the long carry-chain critical path seen in STA below.)*
+- *(Note: The adders implemented in the RTL are hierarchical **Ripple Carry Adders (`RCA`)**. This directly drives the long carry-chain critical path seen in STA below.)*
 
 ---
 
